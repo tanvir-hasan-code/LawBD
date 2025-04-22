@@ -1,7 +1,13 @@
 import React from 'react';
+import { useNavigate } from 'react-router';
 
-const SingleCard = ({data}) => {
-	const {name,specialty,license,experience,image,status,} = data;
+const SingleCard = ({ data }) => {
+	const navigate = useNavigate();
+	const { name, specialty, license, experience, image, status, } = data;
+	const handleViewDetails = () => {
+		navigate(`/lawyer-details/${data.id}`)
+	}
+
 	return (
 		<div className='flex gap-3 border rounded-2xl p-2 items-center bg-base-200'>
 			<img className='h-[160px] w-[130px] object-cover rounded-2xl' src={image} alt="Lawyer-Image"/>
@@ -14,7 +20,7 @@ const SingleCard = ({data}) => {
 				<h1 className='text-2xl font-bold mt-2'>{name}</h1>
 				<h5 className='text-gray-500'>{specialty}</h5>
 				<p className='text-gray-400'>Ⓡ License No: {license}</p>
-				<button className='btn btn-dash btn-info rounded-full'>View Details</button>
+				<button onClick={handleViewDetails} className='btn btn-dash btn-info rounded-full'>View Details</button>
 			</div>
 		</div>
 	);
