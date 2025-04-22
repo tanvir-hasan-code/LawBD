@@ -1,9 +1,10 @@
 import React from 'react';
+import ErrorPage from '../ErrorPage/ErrorPage';
 
 const ContactUs = () => {
 	return (
 		<div>
-			<h1>Hello From ContactUS</h1>
+			
 		</div>
 	);
 };
