@@ -8,7 +8,7 @@ import CountUp from 'react-countup';
 const LawServices = () => {
 	return (
 		<div className='w-11/12 mx-auto'>
-			<h1 className='text-3xl font-bold text-center'>We Provide Best Law Services</h1>
+			<h1 className='text-3xl font-bold text-center md:my-5'>We Provide Best Law Services</h1>
 			<p className='text-gray-500 text-center'>Our platform connects you with verified, experienced Lawyers across various specialities — all at your convenience. </p>
 			<div className='grid grid-cols-2 md:grid-cols-4 gap-5 my-4 md:my-8 md:w-9/12 mx-auto'>
 				<div className='bg-base-400 rounded-2xl p-5 grid gap-3 shadow-2xl border border-base-600'>

@@ -1,0 +1,23 @@
+import React from 'react';
+
+const SingleCard = ({data}) => {
+	const {name,specialty,license,experience,image,status,} = data;
+	return (
+		<div className='flex gap-3 border rounded-2xl p-2 items-center bg-base-200'>
+			<img className='h-[160px] w-[130px] object-cover rounded-2xl' src={image} alt="Lawyer-Image"/>
+			<div className='flex flex-col gap-1'>
+				<span className='flex gap-1 flex-col md:flex-row'>
+					<p className='bg-green-100 px-1 rounded-full text-green-500'>{status}</p>
+					<p className='bg-blue-100 px-1 rounded-full text-blue-500'>{experience}</p>
+
+				</span>
+				<h1 className='text-2xl font-bold mt-2'>{name}</h1>
+				<h5 className='text-gray-500'>{specialty}</h5>
+				<p className='text-gray-400'>Ⓡ License No: {license}</p>
+				<button className='btn btn-dash btn-info rounded-full'>View Details</button>
+			</div>
+		</div>
+	);
+};
+
+export default SingleCard;
