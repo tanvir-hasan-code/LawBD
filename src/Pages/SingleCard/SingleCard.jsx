@@ -7,8 +7,8 @@ const SingleCard = ({data}) => {
 			<img className='h-[160px] w-[130px] object-cover rounded-2xl' src={image} alt="Lawyer-Image"/>
 			<div className='flex flex-col gap-1'>
 				<span className='flex gap-1 flex-col md:flex-row'>
-					<p className='bg-green-100 px-1 rounded-full text-green-500'>{status}</p>
-					<p className='bg-blue-100 px-1 rounded-full text-blue-500'>{experience}</p>
+					<p className='bg-green-100 px-3 rounded-full text-green-500 text-center grid items-center'>{status}</p>
+					<p className='bg-blue-100 px-3 rounded-full text-blue-500 text-center'>{experience}</p>
 
 				</span>
 				<h1 className='text-2xl font-bold mt-2'>{name}</h1>
