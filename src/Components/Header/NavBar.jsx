@@ -24,7 +24,7 @@ const NavBar = () => {
   <NavBarOptions></NavBarOptions>
   </div>
   <div className="navbar-end">
-    <a className="btn rounded-full bg-green-500 text-white font-bold">Contact Now</a>
+    <a className="btn rounded-full bg-green-600 text-white font-bold">Contact Now</a>
   </div>
 </div>
 	);
