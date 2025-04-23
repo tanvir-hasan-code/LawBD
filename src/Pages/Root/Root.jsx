@@ -1,13 +1,16 @@
 import React from 'react';
 import NavBar from '../../Components/Header/NavBar';
-import { Outlet } from 'react-router';
+import { Outlet, useNavigation } from 'react-router';
 import Footer from '../../Components/Footer/Footer';
 
 const Root = () => {
+	const navigation = useNavigation();
 	return (
 		<div>
 			<NavBar></NavBar>
-			<Outlet></Outlet>
+			{
+				navigation.state === 'loading'? (<span className="loading loading-bars loading-xl flex mx-auto my-48"></span>): (<Outlet/>)
+			}
 			<Footer></Footer>
 		</div>
 	);

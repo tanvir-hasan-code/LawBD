@@ -15,28 +15,58 @@ const router = createBrowserRouter([
 	  errorElement: <HandleError/>,
 	  children: [
 		{
-		  index: true,
-		  Component: Home,
-		},
+			index: true,
+			Component: Home,
+			loader: async () => {
+			  return new Promise(resolve => {
+				setTimeout(() => resolve(null), 500); 
+			  });
+			}
+		  },
 		{
 		  path: "/my-bookings",
-		  Component: MyBookings,
+			Component: MyBookings,
+			loader: async () => {
+				return new Promise(resolve => {
+				  setTimeout(() => resolve(null), 500); 
+				});
+			  }
 		},
 		{
 		  path: "/blogs",
-		  Component: Blogs,
+			Component: Blogs,
+			loader: async () => {
+				return new Promise(resolve => {
+				  setTimeout(() => resolve(null), 500); 
+				});
+			  }
 		},
 		{
 		  path: "/contact",
-		  Component: ContactUs,
+			Component: ContactUs,
+			loader: async () => {
+				return new Promise(resolve => {
+				  setTimeout(() => resolve(null), 500); 
+				});
+			  }
 		  },
 		  {
 			  path: "/lawyer-details/:id",
-			  Component: LawyerDetails
+			  Component: LawyerDetails,
+			  loader: async () => {
+				return new Promise(resolve => {
+				  setTimeout(() => resolve(null), 500); 
+				});
+			  }
 		  },
 		  {
 			path: "/id-error",
-			Component: HandleIdError,
+			  Component: HandleIdError,
+			  loader: async () => {
+				return new Promise(resolve => {
+				  setTimeout(() => resolve(null), 500); 
+				});
+			  }
 		  }
 	  ],
 	},

@@ -7,7 +7,7 @@ const LawyerList = () => {
 
 	return (
 		<div>
-			<Suspense fallback={<span>Loading.......</span>}>
+			<Suspense fallback={<span className="loading loading-bars loading-xl flex mx-auto my-48"></span>}>
 				<Lawyer LawyerPromiss={LawyerPromiss}></Lawyer>
 			</Suspense>
 		</div>
