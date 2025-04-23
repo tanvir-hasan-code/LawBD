@@ -7,6 +7,7 @@ import ContactUs from '../Pages/ContactUs/ContactUs';
 import Root from '../Pages/Root/Root';
 import LawyerDetails from '../Pages/LawyerDetails/LawyerDetails';
 import HandleError from '../Pages/ErrorPage/HandleError';
+import HandleIdError from '../Pages/ErrorPage/HandleIdError';
 const router = createBrowserRouter([
 	{
 	  path: "/",
@@ -32,7 +33,11 @@ const router = createBrowserRouter([
 		  {
 			  path: "/lawyer-details/:id",
 			  Component: LawyerDetails
-		}
+		  },
+		  {
+			path: "/id-error",
+			Component: HandleIdError,
+		  }
 	  ],
 	},
   ]);

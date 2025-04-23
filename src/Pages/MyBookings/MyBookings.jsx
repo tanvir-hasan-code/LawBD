@@ -3,6 +3,7 @@ import BookingCard from "./BookingCard";
 import NoBookingCard from "./NoBookingCard";
 import { useLocation } from "react-router";
 import BarCharts from "./BarChart/BarChart";
+import { toast, ToastContainer } from "react-toastify";
 
 
 const MyBookings = () => {
@@ -29,7 +30,8 @@ const MyBookings = () => {
     getBookings();
   }, [location.pathname]);
 
-  const handleCancel = (id) => {
+	const handleCancel = (id) => {
+	  toast.error('Appointment Cancel Successfully')
     const updateIds = JSON.parse(localStorage.getItem("appointments"))?.filter(
       (saveId) => saveId !== id
     );
@@ -67,7 +69,8 @@ const MyBookings = () => {
             ))}
           </div>
         </div>
-      )}
+		  )}
+		  <ToastContainer position="top-right"/>
     </div>
   );
 };

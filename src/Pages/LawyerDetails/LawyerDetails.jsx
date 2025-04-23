@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { FaStarHalfStroke } from "react-icons/fa6";
-import { useParams } from "react-router";
+import { Navigate, useParams } from "react-router";
 import { toast, ToastContainer } from "react-toastify";
 
 const LawyerDetails = () => {
   const { id } = useParams();
   const [lawyer, setLawyer] = useState(null);
   const [Loading, setLoading] = useState(true);
+  const [Data , setData] = useState([])
+
+  fetch("/lawData.json").then((res) => res.json()).then(data => setData(data));
 
   useEffect(() => {
     const fetchLawyerDetails = async () => {
@@ -21,11 +24,11 @@ const LawyerDetails = () => {
       }
     };
     fetchLawyerDetails();
-    console.log(lawyer);
-  },[id]);
-
+  }, [id]);
+  if (!Loading && (isNaN(Number(id)) || !Data.some(lawyer => lawyer.id === parseInt(id)))) {
+    return <Navigate to="/id-error" replace />;
+  }
   if (Loading) return <div>Loading.........</div>;
-  if (!lawyer) return <div>Lawyer Not Found</div>;
 
   const handleBookAppointment = () => {
     const existing = JSON.parse(localStorage.getItem("appointments")) || [];
@@ -35,7 +38,12 @@ const LawyerDetails = () => {
     }
     const updating = [...existing, lawyer.id];
     localStorage.setItem("appointments", JSON.stringify(updating));
-    toast.success('Appointment Booking Successfully')
+    const notify = () => toast('Appointment Booking Successfully');
+    <div className="grid place-items-center h-dvh bg-zinc-900/15">
+      {
+        notify()
+      }
+    </div>
   };
 
   return (
