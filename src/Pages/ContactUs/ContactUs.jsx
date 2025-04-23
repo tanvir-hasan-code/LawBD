@@ -3,8 +3,8 @@ import ErrorPage from '../ErrorPage/ErrorPage';
 
 const ContactUs = () => {
 	return (
-		<div>
-			
+		<div className='my-10'>
+			<ErrorPage></ErrorPage>
 		</div>
 	);
 };

@@ -5,13 +5,13 @@ import MyBookings from '../Pages/MyBookings/MyBookings';
 import Blogs from '../Pages/Blogs/Blogs';
 import ContactUs from '../Pages/ContactUs/ContactUs';
 import Root from '../Pages/Root/Root';
-import ErrorPages from '../Pages/ErrorPage/ErrorPage'
 import LawyerDetails from '../Pages/LawyerDetails/LawyerDetails';
+import HandleError from '../Pages/ErrorPage/HandleError';
 const router = createBrowserRouter([
 	{
 	  path: "/",
 	  Component: Root,
-	  errorElement: <ErrorPages/>,
+	  errorElement: <HandleError/>,
 	  children: [
 		{
 		  index: true,
