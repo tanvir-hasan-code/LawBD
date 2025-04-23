@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { FaStarHalfStroke } from "react-icons/fa6";
 import { useParams } from "react-router";
+import { toast, ToastContainer } from "react-toastify";
 
 const LawyerDetails = () => {
   const { id } = useParams();
@@ -21,17 +22,21 @@ const LawyerDetails = () => {
     };
     fetchLawyerDetails();
     console.log(lawyer);
-  }, [id]);
+  },[id]);
 
   if (Loading) return <div>Loading.........</div>;
   if (!lawyer) return <div>Lawyer Not Found</div>;
 
   const handleBookAppointment = () => {
-    const existing = JSON.parse(localStorage.getItem('appointments')) || [];
+    const existing = JSON.parse(localStorage.getItem("appointments")) || [];
+    if (existing.includes(lawyer.id)) {
+      toast.error('Appointment already Booked')
+      return;
+    }
     const updating = [...existing, lawyer.id];
-    localStorage.setItem('appointments', JSON.stringify(updating));
-    alert('appointment Booked')
-  }
+    localStorage.setItem("appointments", JSON.stringify(updating));
+    toast.success('Appointment Booking Successfully')
+  };
 
   return (
     <div className="w-11/12 mx-auto">
@@ -102,15 +107,29 @@ const LawyerDetails = () => {
           </h4>
         </div>
       </div>
-		  <div className="bg-base-300 border rounded-2xl px-10 my-8">
-			  <h1 className="border-b text-center py-8 text-3xl font-bold  border-dashed">Book an Appointment</h1>
-			  <div className="flex justify-between border-b my-5 border-dashed pb-5 ">
-			  <h1 className="font-bold text-xl">Availability</h1>
-				  <p className="bg-green-200 px-5 rounded-full flex items-center">Lawyer  Available Today</p>
-			  </div>
-			  <p className="text-sm text-center bg-orange-200 rounded-full p-2 max-w-5xl mx-auto"><span className="text-2xl">⚠️</span>  Due to high patient volume, we are currently accepting appointments for today only. We appreciate your understanding and cooperation.</p>
-			  <button onClick={handleBookAppointment} className="btn w-full btn-success my-5 rounded-full text-xl text-white">Book Appointment Now</button>
-	  </div>
+      <div className="bg-base-300 border rounded-2xl px-10 my-8">
+        <h1 className="border-b text-center py-8 text-3xl font-bold  border-dashed">
+          Book an Appointment
+        </h1>
+        <div className="flex justify-between border-b my-5 border-dashed pb-5 ">
+          <h1 className="font-bold text-xl">Availability</h1>
+          <p className="bg-green-200 px-5 rounded-full flex items-center">
+            Lawyer Available Today
+          </p>
+        </div>
+        <p className="text-sm text-center bg-orange-200 rounded-full p-2 max-w-5xl mx-auto">
+          <span className="text-2xl">⚠️</span> Due to high patient volume, we
+          are currently accepting appointments for today only. We appreciate
+          your understanding and cooperation.
+        </p>
+        <button
+          onClick={handleBookAppointment}
+          className="btn w-full btn-success my-5 rounded-full text-xl text-white"
+        >
+          Book Appointment Now
+        </button>
+      </div>
+      <ToastContainer position="top-right"/>
     </div>
   );
 };
