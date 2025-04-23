@@ -26,6 +26,17 @@ const MyBookings = () => {
     };
     getBookings();
   }, [location.pathname]);
+	
+	const handleCancel = (id) => {
+		const updateIds = JSON.parse(localStorage.getItem('appointments')) ?.filter(saveId => saveId !== id); 
+		localStorage.setItem('appointments', JSON.stringify(updateIds));
+		
+		const updatedLawyersData = bookedLawyers.filter(lawyer => lawyer.id !== id);
+		setBookedLawyers(updatedLawyersData);
+		if (updatedLawyersData.length === 0) setBookings(true);
+
+	}
+	
   return (
     <div>
       {noBookings ? (
@@ -42,7 +53,7 @@ const MyBookings = () => {
           </p>
           <div className="grid gap-4 md:gap-8 md:mt-14 ">
             {bookedLawyers.map((lawyer) => (
-              <BookingCard key={lawyer.id} lawyer={lawyer}></BookingCard>
+              <BookingCard key={lawyer.id} lawyer={lawyer} handleCancel={handleCancel}></BookingCard>
             ))}
           </div>
         </div>
