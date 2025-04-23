@@ -26,6 +26,13 @@ const LawyerDetails = () => {
   if (Loading) return <div>Loading.........</div>;
   if (!lawyer) return <div>Lawyer Not Found</div>;
 
+  const handleBookAppointment = () => {
+    const existing = JSON.parse(localStorage.getItem('appointments')) || [];
+    const updating = [...existing, lawyer.id];
+    localStorage.setItem('appointments', JSON.stringify(updating));
+    alert('appointment Booked')
+  }
+
   return (
     <div className="w-11/12 mx-auto">
       <div className="md:my-5  bg-base-300 p-5 rounded-2xl border">
@@ -102,7 +109,7 @@ const LawyerDetails = () => {
 				  <p className="bg-green-200 px-5 rounded-full flex items-center">Lawyer  Available Today</p>
 			  </div>
 			  <p className="text-sm text-center bg-orange-200 rounded-full p-2 max-w-5xl mx-auto"><span className="text-2xl">⚠️</span>  Due to high patient volume, we are currently accepting appointments for today only. We appreciate your understanding and cooperation.</p>
-			  <button className="btn w-full btn-success my-5 rounded-full text-xl text-white">Book Appointment Now</button>
+			  <button onClick={handleBookAppointment} className="btn w-full btn-success my-5 rounded-full text-xl text-white">Book Appointment Now</button>
 	  </div>
     </div>
   );
