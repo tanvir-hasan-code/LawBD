@@ -9,7 +9,7 @@ const Lawyer = ({ LawyerPromiss }) => {
 	const visibleData = showAll ? lawData : lawData.slice(0, 6);
 	return (
 		<div>
-			<div className='grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:my-6'>
+			<div className='grid md:grid-cols-2  gap-5 md:my-6'>
 			{
 				visibleData.map(data => <SingleCard key={data.id} data={data}></SingleCard>)
 			}

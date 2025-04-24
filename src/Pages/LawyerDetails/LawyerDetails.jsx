@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { FaStarHalfStroke } from "react-icons/fa6";
-import { Navigate, useParams } from "react-router";
+import { Navigate, useNavigate, useParams } from "react-router";
 import { toast, ToastContainer } from "react-toastify";
 
 const LawyerDetails = () => {
+  const navigat = useNavigate();
   const { id } = useParams();
   const [lawyer, setLawyer] = useState(null);
   const [Loading, setLoading] = useState(true);
@@ -44,6 +45,10 @@ const LawyerDetails = () => {
         notify()
       }
     </div>
+
+setTimeout(() => {
+  navigat("/my-bookings");
+}, 0);
   };
 
   return (

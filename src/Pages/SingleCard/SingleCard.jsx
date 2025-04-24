@@ -9,10 +9,10 @@ const SingleCard = ({ data }) => {
 	}
 
 	return (
-		<div className='flex gap-3 border rounded-2xl p-2 items-center bg-base-200'>
+		<div className='flex gap-8 border rounded-2xl p-2 items-center bg-base-200'>
 			<img className='h-[160px] w-[130px] object-cover rounded-2xl' src={image} alt="Lawyer-Image"/>
-			<div className='flex flex-col gap-1'>
-				<span className='flex gap-1 flex-col md:flex-row'>
+			<div className='flex flex-col flex-1 gap-1'>
+				<span className='flex gap-3 flex-col md:flex-row'>
 					<p className='bg-green-100 px-3 rounded-full text-green-500 text-center grid items-center'>{status}</p>
 					<p className='bg-blue-100 px-3 rounded-full text-blue-500 text-center'>{experience}</p>
 
