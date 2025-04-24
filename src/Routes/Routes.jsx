@@ -53,11 +53,6 @@ const router = createBrowserRouter([
 		  {
 			  path: "/lawyer-details/:id",
 			  Component: LawyerDetails,
-			  loader: async () => {
-				return new Promise(resolve => {
-				  setTimeout(() => resolve(null), 500); 
-				});
-			  }
 		  },
 		  {
 			path: "/id-error",

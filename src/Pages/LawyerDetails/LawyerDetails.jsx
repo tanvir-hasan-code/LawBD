@@ -28,7 +28,7 @@ const LawyerDetails = () => {
   if (!Loading && (isNaN(Number(id)) || !Data.some(lawyer => lawyer.id === parseInt(id)))) {
     return <Navigate to="/id-error" replace />;
   }
-  if (Loading) return <div>Loading.........</div>;
+  if (Loading) return <span className="loading loading-bars loading-xl flex mx-auto my-48"></span>;
 
   const handleBookAppointment = () => {
     const existing = JSON.parse(localStorage.getItem("appointments")) || [];
