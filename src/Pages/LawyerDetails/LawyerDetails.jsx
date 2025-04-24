@@ -48,7 +48,7 @@ const LawyerDetails = () => {
 
 setTimeout(() => {
   navigat("/my-bookings");
-}, 0);
+}, 1000);
   };
 
   return (
